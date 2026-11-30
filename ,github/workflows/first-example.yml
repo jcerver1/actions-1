@@ -1,0 +1,35 @@
+#lo primero es indicar un name para este workflow, este name sera display en 
+#la parte de actions tab en la GUI de github. no es una propiedad obligatoria
+#en caso de no indicar un name, simplemente en el display se mostrara el path de este file
+name: My first workflow
+
+# indicamos un trigger mediante "on" , el cual indicamos que sea ejecutado este workflow cuando ocurra un
+#evento de tipo push en el repository
+# podemos indicar que multiples events trigger/executen/dispare este workflow indicando dichos events
+# en forma de array tipo "on: [push,fork]"
+on: push
+
+# podemos indicar multiples jobs, en donde cad job contendra su name y los steps que debe ejecutar
+jobs:
+  #name del job
+  first_job:
+    #indicamos el runner donde se debe ejecutar este job
+    runs-on: ubuntu-latest
+    #los steps corren de manera serial (uno detras de otro), los steps tambien pueden tener un name
+    steps:
+    #step 1
+    - name: welcome message
+      #la propiedad run me permite ejecutar comandos dentro del runner donde se esta ejecutando este job,
+      #al ser ubuntu puedo utilizar comandos linux
+      run: echo "My first github Actions Job"
+
+    #step2
+    - name: list files
+    #esto va a listar los files que fueron descargados del repository en el runner, por lo que se listara ese 
+    #contenido
+      run: ls
+
+    #step3
+    - name: Read file
+      run: cat README.md 
+    
