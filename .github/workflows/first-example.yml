@@ -50,3 +50,14 @@ jobs:
         echo "Hola desde un step multiline"
         ls -ltra
         cat README.md 
+    
+    #step en donde a traves del comando run vamos a ejecutar un script que se encuentra cargado en 
+    #nuestro repositorio
+    - name: Executing shell script
+    # es necesario que el file que contiene el script sea ejecutable, por lo que añadimos permisos de
+    # ejecucion al file para  convertirlo en un file executable
+      run: |
+        echo "dando permisos al script"
+        chmod +x hello-script.sh
+        ls -ltra
+        ./hello-script.sh
