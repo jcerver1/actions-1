@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     #los steps corren de manera serial (uno detras de otro), los steps tambien pueden tener un name
     steps:
+    # el uso de la propiedad "name" en los steps es opcional pero se recomienda colocarlos para 
+    #identificarlos mas facil al momento de ver logs del workflow ejecutado. 
 
     #uso de una action para realizar la descarga del repositorio 
     - name: checkout repository
@@ -40,4 +42,11 @@ jobs:
     #step3
     - name: Read file
       run: cat README.md 
-    
+
+    # Podemos utilizar el character pipe "|" como tal para ejecutar varios comandos en un solo step
+    # cada comando lo podemos definir en una line y se ejecutan de manera secuencial 
+    - name: Multiline-commands 
+      run: |
+        echo "Hola desde un step multiline"
+        ls -ltra
+        cat README.md 

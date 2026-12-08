@@ -1,0 +1,32 @@
+name: Generate ASCII Artwork
+# workflow para instalar una library/packages en el runner y hacer uso de ella.
+on:
+  push
+
+jobs:
+  ascii_job:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout Repo
+      uses: actions/checkout@v4
+    
+    #instalamos la library/packages en el runner
+    - name: Install Cowsay Program
+      run: sudo apt-get install cowsay -y
+    
+    # step adicional para ejecutar third party libraries
+    # en este caso vamos a hacer uso de la library "cowsay" la cual muestra una vaca en la terminal con
+    # en messages que le indiquemos
+    - name: Execute Cowsay CMD
+      run: cowsay -f dragon "Run for cover, I am a DRAGON....RAWR" >> dragon.txt
+
+    - name: Test File Exists
+      run: grep -i "dragon" dragon.txt
+    
+    # Podemos utilizar el character pipe "|" como tal para ejecutar varios comandos en un solo step
+    # cada comando lo podemos definir en una line y se ejecutan de manera secuencial 
+    - name: Read File and list Repo Files
+      run: |
+        cat dragon.txt
+        ls -la
+        echo "fin del este workflow de ASCII artwork"
