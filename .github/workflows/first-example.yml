@@ -17,6 +17,14 @@ jobs:
     runs-on: ubuntu-latest
     #los steps corren de manera serial (uno detras de otro), los steps tambien pueden tener un name
     steps:
+
+    #uso de una action para realizar la descarga del repositorio 
+    - name: checkout repository
+    # la action ya viene configurada para realizar esta tarea en especifico (obtener un repositorio) de 
+    #igual manera podemos hacer uso de la propiedad "with" para pasarle parametros de entrada ya definidos
+    #para la action y poder customizarla un poco. 
+      uses: actions/checkout@v7
+
     #step 1
     - name: welcome message
       #la propiedad run me permite ejecutar comandos dentro del runner donde se esta ejecutando este job,
