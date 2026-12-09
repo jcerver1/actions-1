@@ -19,5 +19,5 @@ jobs:
       #la propiedad run me permite ejecutar comandos dentro del runner donde se esta ejecutando este job,
       #al ser ubuntu puedo utilizar comandos linux
       run: | 
-        echo "deployando imagen {{ env.ID_IMAGEN }}" 
+        echo "deployando imagen ${{ env.ID_IMAGEN }}" 
         echo "generando deployment $NAME_DEPLOY"
