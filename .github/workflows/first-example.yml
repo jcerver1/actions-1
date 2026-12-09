@@ -61,11 +61,35 @@ jobs:
         chmod +x hello-script.sh
         ls -ltra
         ./hello-script.sh
+
+    #vamos a crear un file en este job para poder upload ese file como un artifact y pueda se download por otros
+    #jobs
+    - name: creacion de un file
+      run: echo "manifest de un object svc" >> manifest-k8s.yaml
+    
+    #Utilizamos una action para proceder a upload el file
+    - name: upload file como un artifact
+      uses: actions/upload-artifact@v7
+      with:
+        # Name of the artifact to upload (es opcional, en caso de no incluir name se le pone "artifact" por defautl)
+        name: my-artifact
+        #el path del file o dir que queremos upload como artifact al storage cloud de GH para que sea alamcenado
+        # lo que hace GH es comprimir en un .zip lo indicado en el path 
+        path: manifest-k8s.yaml
   
   # otro job, es importante recordar que por defautl cada job run en un runner diferente.
   # Por defecto, cada job de un workflow se ejecuta en una máquina virtual (runner) completamente
   # nueva e independiente, y además todos los jobs arrancan en paralelo al mismo tiempo.
   deploy_job:
+    # mediante la propiedad "needs" nos permite colocar aquellos jobs que deben ejecutarse exitosamente
+    #antes de que este job sea ejecutado, de tal manera que si este job depende de otros jobs antes de ejecutarse
+    #garanticemos que los jobs se ejeucten de manera secuencial en lugar de en paralelo como es su comportamiento
+    #default (NOTA: Los jobs siguen ejecutandose en runners diferntes pero esta vez no se ejecutarian al mismo tiempo
+    #este job que los otros, sino que espera a que terminen los jobs indicados en "needs" para ahora si ejecuatarse
+    #en su respectivo runner)
+    # si la dependencia incluye multiples jobs podemos añadirlos como un array like
+    # needs: [build_job, another_job]
+    needs: build_job
      #indicamos el runner donde se debe ejecutar este job
     runs-on: ubuntu-latest
     #los steps corren de manera serial (uno detras de otro), los steps tambien pueden tener un name
@@ -73,4 +97,19 @@ jobs:
 
       - name: Deploy to AKS
         run: echo "haciendo deploy al AKS"
+      
+      #action para realizar el download de un artifact que fue publish por otro job 
+      - uses: actions/download-artifact@v8
+        with:
+         # Name of the artifact to download  (Optional). If unspecified, all artifacts for the run are downloaded.
+         name: my-artifact
+         # podemos indicar un path donde queremos que sea descomprimido el zip del artifact que descargamos en el runner.
+         # si el path indicado no existe se crea de manera automatica en el filesystem del runner, no es necesario que 
+         # exista previamente
+         path: manifest-k8s/
+
+      - name: Show artifact manifest download
+        run: |
+          ls -la 
+
     
