@@ -8,8 +8,8 @@ jobs:
   build_job:
     #Declaramos vars a nivel de job
     env:
-        id-imagen: nginx-12334
-        name-deployment: svc-test 
+        ID_IMAGEN: nginx-12334
+        NAME_DEPLOY: svc-test 
     #indicamos el runner donde se debe ejecutar este job
     runs-on: ubuntu-latest
     #los steps corren de manera serial (uno detras de otro), los steps tambien pueden tener un name
@@ -19,5 +19,5 @@ jobs:
       #la propiedad run me permite ejecutar comandos dentro del runner donde se esta ejecutando este job,
       #al ser ubuntu puedo utilizar comandos linux
       run: | 
-        echo deployando imagen {{env.id-imagen}}
-        echo generando deployment $name-deployment
+        echo "deployando imagen {{ env.ID_IMAGEN }}" 
+        echo "generando deployment $NAME_DEPLOY"
