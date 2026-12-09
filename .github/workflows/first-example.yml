@@ -111,5 +111,7 @@ jobs:
       - name: Show artifact manifest download
         run: |
           ls -la 
+          ls -la manifest-k8s
+          cat manifest-k8s/manifest-k8s.yaml
 
     
