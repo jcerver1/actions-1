@@ -1,0 +1,23 @@
+name: Exploring variables and secrets
+
+on: push
+
+# podemos indicar multiples jobs, en donde cadS job contendra su name y los steps que debe ejecutar
+jobs:
+  #name del job
+  build_job:
+    #Declaramos vars a nivel de job
+    env:
+        id-imagen: nginx-12334
+        name-deployment: svc-test 
+    #indicamos el runner donde se debe ejecutar este job
+    runs-on: ubuntu-latest
+    #los steps corren de manera serial (uno detras de otro), los steps tambien pueden tener un name
+    steps:
+    #step 1
+    - name: welcome message
+      #la propiedad run me permite ejecutar comandos dentro del runner donde se esta ejecutando este job,
+      #al ser ubuntu puedo utilizar comandos linux
+      run: | 
+        echo deployando imagen {{env.id-imagen}}
+        echo generando deployment $name-deployment
