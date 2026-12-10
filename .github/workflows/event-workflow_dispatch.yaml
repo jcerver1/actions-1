@@ -1,4 +1,4 @@
-name: events schedule with cronjob
+name: events workflow_dispatch
 
 on:
   workflow_dispatch: 
