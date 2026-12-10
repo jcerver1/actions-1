@@ -2,7 +2,7 @@ name: events schedule with cronjob
 
 on:
   schedule:
-    - cron: "*/1 * * * *"
+    - cron: "*/5 * * * *"
 
 # podemos indicar multiples jobs, en donde cadS job contendra su name y los steps que debe ejecutar
 jobs:
