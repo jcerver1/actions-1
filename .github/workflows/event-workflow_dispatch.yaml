@@ -1,0 +1,32 @@
+name: events schedule with cronjob
+
+on:
+  workflow_dispatch: 
+
+# podemos indicar multiples jobs, en donde cadS job contendra su name y los steps que debe ejecutar
+jobs:
+  #name del job
+  build_job:
+    #Declaramos vars a nivel de job
+    env:
+        ID_IMAGEN: nginx-12334
+        NAME_DEPLOY: svc-test 
+    #indicamos el runner donde se debe ejecutar este job
+    runs-on: ubuntu-latest
+    #los steps corren de manera serial (uno detras de otro), los steps tambien pueden tener un name
+    steps:
+    #step 1
+    - name: welcome message
+      #la propiedad run me permite ejecutar comandos dentro del runner donde se esta ejecutando este job,
+      #al ser ubuntu puedo utilizar comandos linux
+      run: | 
+        echo "deployando imagen ${{ env.ID_IMAGEN }}" 
+        echo "generando deployment $NAME_DEPLOY"
+    
+    # step donde accedemos a secrets y variables creados a nivel de repository (desde settings de la GUI de GH)
+    #   -  para acceder a secrets se utiliza ${{ secrets.NAMESECRET }}
+    #   -  para acceder a variables se utiliza ${{ vars.NAMESECRET }}
+    - name: secrets y variables a repository level
+      run: | 
+        echo "accediendo al secret ${{ secrets.DOCKER_PASSWORD }}"
+        echo "username de docker: ${{ vars.DOCKER_USERNAME }}" 
