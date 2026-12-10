@@ -28,4 +28,4 @@ jobs:
     - name: secrets y variables a repository level
       run: | 
         echo "accediendo al secret ${{ secrets.DOCKER_PASSWORD }}"
-        echo "username de docker: ${{ vars.DOCKER_USERNAME }}"
+        echo "username de docker: ${{ vars.DOCKER_USERNAME }}" 
