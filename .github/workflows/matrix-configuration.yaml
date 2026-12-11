@@ -6,6 +6,10 @@ on:
 # podemos indicar multiples jobs, en donde cada job contendra su name y los steps que debe ejecutar
 jobs:
   deploy:
+    #agregamos un timeout para que si el job supera este limite establecido sea terminado, con esto 
+    #garantizamos que si algo dentro del job se cicla y genera un loop no se quede ahi congelado
+    #gastando tiempo de nuestros minutos que nos da GHA
+    timeout-minutes: 5 
     #utilizamos la propiedad strategy
     strategy:
       #en la propiedad matrix definimos las variables con las cuales queremos trabajar para las 
