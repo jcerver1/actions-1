@@ -12,6 +12,15 @@ jobs:
     timeout-minutes: 5 
     #utilizamos la propiedad strategy
     strategy:
+      #Por defecto fail-fast es true: si una sola combinación falla, GitHub cancela inmediatamente todas las demás.
+      # Ponlo en false si quieres ver qué versiones pasaron y cuáles fallaron.
+      fail-fast: false
+
+      #con la propiedad max-parallel podemos controlar el numero maximo de combinaciones de los jobs que pueden corren en paralelo
+      #al mismo tiempo, si lo configuro con el valor 2, lo que hara es que de las combinaciones resultantes va a run
+      #en paralelo primero 2 jobs, al finalizar esos jobs procede con otros 2 jobs en paralelo y asi sucesivamente.
+      max-parallel: 2
+
       #en la propiedad matrix definimos las variables con las cuales queremos trabajar para las 
       #diferentes combinaciones, se declaran como key:[lista-de-values] 
       #con estos valores se van a crear 6 diferentes jobs que van a correr en paralelo en diferntes
@@ -20,6 +29,25 @@ jobs:
       matrix:
         os: [ubuntu-latest, ubuntu-20.04, windows-latest]
         images: [hello-world, alpine]
+
+        #mediante la propiedad exclude podemos indicar aquellas combinaciones que no queremos 
+        #que sean generadas y por ende no se genere un job con esa combinacion.
+        #para ello debemos indicar la key y el value de los que definimos en la matrix, 
+        #en este ejemplo estamos accediendo a los values de las keys "images" y "os"
+        #de tal manera que no se genere esa combinacion "windows-latest_alpine"
+        exclude:
+          - images: alpine
+            os: windows-latest
+
+        # De igual manera con la propiedad “include” puedo incluir values adicionales a los
+        # que fueron declarados en la array list de values de dicha key en la matrix.
+        # es decir, Agrega combinaciones extra o añade variables adicionales solo a una combinación existente
+        # en este caso al array list de la key "images" le estoy añadiendo otro item, e indico con que value
+        # de la key "os" hacer la combinacion
+        include:
+          - images: amd64/alpine
+            os: ubuntu-latest
+
     # Para leer el valor actual de cada ejecución dentro del job,
     # usas el contexto ${{ matrix.<nombre_variable> }}.
     # accedemos a la key "os" que definimos en nuestra matrix
