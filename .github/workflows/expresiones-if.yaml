@@ -1,0 +1,31 @@
+name: Uso de expresiones IF
+
+on:
+  workflow_dispatch: 
+
+# podemos indicar multiples jobs, en donde cad job contendra su name y los steps que debe ejecutar
+jobs:
+  #name del job
+  build_job:
+    #vamos a indicar que este job sea ejecutado unicamente si el evento en el repositorio que lo disparo
+    #se hizo sobre la rama main
+
+    #accedemos al context a nivel de github (recordemos que podemos acceder a varios niveles de context para
+    #obtener informacion especifica como por ejemplo info a nivel de step, job, etc, en este caso queremos
+    #obtener info a nivel de context github porque queremos obtener info de en que rama se esta trabajando)
+    # con esto estamos garantizando que este job  sea ejecutado en un runner unicamente si se trata de la 
+    # rama main
+    if: github.ref == 'refs/heads/main'
+
+    #indicamos el runner donde se debe ejecutar este job
+    runs-on: ubuntu-latest
+    #los steps corren de manera serial (uno detras de otro), los steps tambien pueden tener un name
+    steps:
+    # el uso de la propiedad "name" en los steps es opcional pero se recomienda colocarlos para 
+    #identificarlos mas facil al momento de ver logs del workflow ejecutado. 
+
+    #step 1
+    - name: welcome message
+      #la propiedad run me permite ejecutar comandos dentro del runner donde se esta ejecutando este job,
+      #al ser ubuntu puedo utilizar comandos linux
+      run: echo "My first github Actions Job"
