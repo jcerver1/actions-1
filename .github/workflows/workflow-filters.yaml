@@ -1,0 +1,38 @@
+name: Uso de filters and activities
+
+# IMPORTANTE: 
+# Los eventos dentro de "on" son completamente independientes y funcionan con lógica O (OR).
+# Basta con que ocurra uno de los eventos y se cumplan sus propios filtros para que el workflow se dispare. 
+# Los filtros de push solo aplican cuando ocurre un push, y los de pull_request solo cuando ocurre un PR.
+on:
+  workflow_dispatch:
+  #estamos indicando que este workflow solo sea ejecutado si el evento en el repo es un push
+  #hacia la rama main (como el evento push no tiene activity types utilizamos event filter)
+  #de igual manera indicamos que no se ejecute el workflow si el push es sobre cualquier
+  #rama de feature
+  push: 
+    branches: 
+        - main
+        - '!feature/*'
+  
+  #de igual manera indicamos que este workflow tambien puede ser ejecutado si ocurre un evento PR
+  #en este caso PR si tiene activity types disponibles, podemos especificarlo ciertos types y ademas
+  #utilizar los event filters
+  pull_request:
+    # 1. ACTIVITY TYPES (¿Qué pasó con el PR?)
+    types: [opened, synchronize]
+
+    # 2. EVENT FILTERS (¿Dónde ocurrió?)
+    branches: [main]
+
+# podemos indicar multiples jobs, en donde cad job contendra su name y los steps que debe ejecutar
+jobs:
+  #name del job
+  build_job:
+    #indicamos el runner donde se debe ejecutar este job
+    runs-on: ubuntu-latest
+    steps:
+    - name: welcome message
+      #la propiedad run me permite ejecutar comandos dentro del runner donde se esta ejecutando este job,
+      #al ser ubuntu puedo utilizar comandos linux
+      run: echo "My first github Actions Job"
